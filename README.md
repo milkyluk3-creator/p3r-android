@@ -26,6 +26,10 @@ Tested on a Lenovo TB710FU tablet (Snapdragon 8 Gen 3, 8 GB, Android 16) with a 
 
 The fixes in this build were worked out with Claude, Anthropic's AI. Donations pay for the Claude usage behind the next round of fixes: **[Donate Claude tokens on Boosty](https://boosty.to/mirkuruu)**
 
+## Source code
+
+This build's full source is in [`source/`](source/), under the GNU General Public License v3.0 or later. [`source/MODIFICATIONS.md`](source/MODIFICATIONS.md) lists every file changed from P3R-Android 1.1.3 and how to build the APK.
+
 ## Credits
 
 - [Peanuts Native](https://github.com/igawa6/peanuts-native) by igawa6 (GPL-3.0-or-later)

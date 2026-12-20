@@ -1,0 +1,21 @@
+#version 450
+// P3R-Android 1.1.3.41: a Mark's pass pictures (vka_nanscan.c vka_th_pass): one level / layer of a render target, depth target or storage image, shrunk to 48x27 (each pixel the
+// mean of 4x4 texels spread over its cell) and written as half floats; a cell with a NaN or infinite texel is written as -60000 in every channel
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 0) uniform sampler2DArray img;
+layout(set = 0, binding = 1) buffer O { uvec2 px[]; } o;
+layout(push_constant) uniform P { uvec2 size; uint layer; uint pad; } pc;
+const uint TW = 48u, TH = 27u;
+void main() {
+    uvec2 p = gl_GlobalInvocationID.xy;
+    if (p.x >= TW || p.y >= TH) return;
+    vec4 s = vec4(0.0); bool bad = false;
+    for (uint j = 0u; j < 4u; j++) for (uint i = 0u; i < 4u; i++) {
+        vec2 c = (vec2(p) + (vec2(float(i), float(j)) + 0.5) / 4.0) * vec2(pc.size) / vec2(float(TW), float(TH));
+        uvec2 q = min(uvec2(c), pc.size - 1u);
+        vec4 v = texelFetch(img, ivec3(ivec2(q), int(pc.layer)), 0);
+        if (any(isnan(v)) || any(isinf(v))) bad = true; else s += v;
+    }
+    vec4 m = bad ? vec4(-60000.0) : clamp(s / 16.0, vec4(-65000.0), vec4(65000.0));
+    o.px[p.y * TW + p.x] = uvec2(packHalf2x16(m.xy), packHalf2x16(m.zw));
+}
