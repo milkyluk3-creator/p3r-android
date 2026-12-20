@@ -11,6 +11,10 @@
 > [!NOTE]
 > **Potato mode on purpose.** The graphics are deliberately low (a third of the screen's resolution, upscaled, with low shadows, textures and effects) so the game runs in 8 GB of RAM.
 
+## Download
+
+**[P3R-Android-1.1.3.45-8GB.apk](https://github.com/milkyluk3-creator/p3r-android/raw/main/download/P3R-Android-1.1.3.45-8GB.apk)** (42 MB). [Release notes and SHA-256](download/README.md). It installs over earlier 1.1.3.x builds of this port and keeps your saves.
+
 ## Screenshots
 
 <img src="previews/strip-mall.jpg" width="49%" alt="Iwatodai Strip Mall in the evening at 28 fps"> <img src="previews/title-screen.jpg" width="49%" alt="The title screen at 30 fps">
