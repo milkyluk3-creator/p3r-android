@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- P3R-Android 1.1.3.45: the Midnight Toilet Ports icon's background, midnight blue -->
+    <color name="ic_app_mtp_background">#FF12162B</color>
+</resources>

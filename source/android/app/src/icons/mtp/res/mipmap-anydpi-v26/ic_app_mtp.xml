@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- P3R-Android 1.1.3.45: the launcher icon, the Midnight Toilet Ports logo (main/res/drawable-nodpi/mtp_logo.png without its PORTS line) -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_app_mtp_background" />
+    <foreground android:drawable="@drawable/ic_app_mtp_foreground" />
+    <monochrome android:drawable="@drawable/ic_app_mtp_monochrome" />
+</adaptive-icon>

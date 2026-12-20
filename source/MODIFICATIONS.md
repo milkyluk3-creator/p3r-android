@@ -1,9 +1,9 @@
 # Modifications in this build
 
-This folder is the full source of **P3R-Android 1.1.3.44 (8 GB / potato mode build)**. It is a **modified version** of P3R-Android 1.1.3 by ducvd89. That port is built on [Peanuts Native](https://github.com/igawa6/peanuts-native) by igawa6, which is built on [Banana Native](https://git.eden-emu.dev/moceure/BananaNative) by moceure.
+This folder is the full source of **P3R-Android 1.1.3.45 (8 GB / potato mode build)**. It is a **modified version** of P3R-Android 1.1.3 by ducvd89. That port is built on [Peanuts Native](https://github.com/igawa6/peanuts-native) by igawa6, which is built on [Banana Native](https://git.eden-emu.dev/moceure/BananaNative) by moceure.
 
 - **Modified by:** Midnight Toilet Ports, with Claude (Anthropic's AI)
-- **Dates of the changes:** 17 to 20 December 2026 (builds 1.1.3.1 to 1.1.3.44)
+- **Dates of the changes:** 17 to 20 December 2026 (builds 1.1.3.1 to 1.1.3.45)
 - **Licence:** unchanged, the GNU General Public License v3.0 or later ([LICENSE](LICENSE)). Some third-party parts carry their own licences, as noted in their folders and in [LICENSE-MIT](LICENSE-MIT).
 
 Everything outside the files listed below is as it was in P3R-Android 1.1.3. Most changed lines carry a comment starting `P3R-Android` that says what changed and in which build.
@@ -34,6 +34,7 @@ Everything outside the files listed below is as it was in P3R-Android 1.1.3. Mos
 **Launcher and menus**
 - `android/.../GameActivity.java`, `SoloMenu.java`, `Prefs.java`, `LowRam.java`: one-screen layout, use of the fast CPU cores by default, the memory options in the menu, and notes shown after an update.
 - `android/.../dev/peanuts/solo/Solo.java`, `res/drawable-nodpi/mtp_logo.png`: the Midnight Toilet Ports logo on the start screens, and a new credit line in the side menu.
+- `android/app/src/icons/mtp/`: the launcher icon, which is the Midnight Toilet Ports logo on midnight blue (`-PnxIcon=mtp`, from 1.1.3.45; it was the `p3r` lettermark).
 - Debug page: one-hit enemies (`dm/peanuts/peanuts.c`, `guide/EnemyTable.java`) and game speed (`dm/host/hle_os.c`).
 
 ### Files changed
@@ -79,6 +80,7 @@ android/app/src/main/java/dev/nxnative/android/P3RReportShare.java
 android/app/src/main/res/drawable-nodpi/mtp_logo.png
 dm/gfx/vk_android/selftest/thumb.comp
 dm/tools/mark_pictures.py
+android/app/src/icons/mtp/  (the launcher icon set: 2 XML icons, a colour, foreground and monochrome PNGs at 5 densities)
 ```
 
 ## Left out of this folder
@@ -99,7 +101,7 @@ You need the Android SDK and NDK 28.2.13676358, JDK 17 or newer, and the on-devi
 ```
 ANDROID_HOME=<sdk> ANDROID_NDK_HOME=<sdk>/ndk/28.2.13676358 ./gradlew apk --no-daemon \
   -PnxApp=peanuts -PnxAppId=p3r -PnxPackage=com.cid.p3r.lowram "-PnxLabel=Persona 3 Reload (8GB)" \
-  -PnxGames=040091C0232EE000 -PnxIcon=p3r -PnxVersion=1.1.3.44 -PnxSolo=true \
+  -PnxGames=040091C0232EE000 -PnxIcon=mtp -PnxVersion=1.1.3.45 -PnxSolo=true \
   -PnxPackStage=<stage folder>
 ```
 
